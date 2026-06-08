@@ -1,0 +1,66 @@
+{
+    "name": "lukman-ss/php-domain-health",
+    "description": "Framework agnostic PHP CLI package for checking basic domain health.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "domain",
+        "health",
+        "dns",
+        "ssl",
+        "seo",
+        "security-headers",
+        "cli"
+    ],
+    "authors": [
+        {
+            "name": "Lukman",
+            "homepage": "https://github.com/lukman-ss"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/lukman-ss/php-domain-health/issues",
+        "source": "https://github.com/lukman-ss/php-domain-health"
+    },
+    "autoload": {
+        "psr-4": {
+            "LukmanSs\\PhpDomainHealth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LukmanSs\\PhpDomainHealth\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/domain-health"
+    ],
+    "require": {
+        "ext-curl": "*",
+        "ext-dom": "*",
+        "ext-intl": "*",
+        "ext-openssl": "*",
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^1.12",
+        "phpunit/phpunit": "^10.5",
+        "squizlabs/php_codesniffer": "^3.10"
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "cs": "phpcs",
+        "lint": "find src tests bin -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "quality": [
+            "@lint",
+            "@cs",
+            "@analyse",
+            "@test"
+        ],
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
